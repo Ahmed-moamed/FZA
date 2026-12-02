@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم FZA — أكاديمية فيوتشر زون</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1efe8;--fg:#0f1b3d;--sf:#fff;--mut:#59647f;--bd:#0f1b3d1f;--navy:#1b3a8a;--or:#f28c1e;--lor:#ffa63d;--ink:#0f1b3d;--ok:#18794e;--er:#d6293e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1431;--fg:#f4f1ea;--sf:#13214a;--mut:#aab5d8;--bd:#ffffff26;--ok:#4cd18e;--er:#ff7a8a}}
+:root[data-theme="dark"]{--bg:#0b1431;--fg:#f4f1ea;--sf:#13214a;--mut:#aab5d8;--bd:#ffffff26;--ok:#4cd18e;--er:#ff7a8a}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.7 Cairo,Tahoma,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:80}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100svh}
+.sb{background:var(--navy);color:#fff;padding:18px 14px;position:sticky;top:env(safe-area-inset-top,0px);height:100svh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.lg{background:#fff;border-radius:10px;padding:4px 10px;margin-bottom:10px;display:block}.lg img{height:46px;display:block;margin:auto}
+.sb a.n{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;font-weight:600;opacity:.88}
+.sb a.n:hover{background:#ffffff14;opacity:1}.sb a.n.on{background:var(--or);color:var(--ink);opacity:1}
+.bd{background:var(--or);color:var(--ink);border-radius:20px;padding:0 9px;font-size:12px;font-weight:900}.on .bd{background:var(--ink);color:#fff}
+.sb .ft{margin-top:auto;display:grid;gap:8px;font-size:14px;color:#cdd7f6}
+.sb select{background:#ffffff14;border:1px solid #ffffff30;border-radius:8px;padding:6px 8px;color:#fff}.sb select option{color:#000}
+.sync-badge{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#ffffff14;border-radius:8px;font-size:12px;color:#e2e8f8;line-height:1.4}
+.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex-shrink:0}
+.sync-dot.fb{background:#ffa63d;box-shadow:0 0 8px #ffa63d}
+.sync-dot.offline{background:#8892b0;box-shadow:none}
+.mn{padding:26px 30px 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:30px;font-weight:900;margin:0}h2{font-size:20px;margin:0 0 12px}
+.demo{background:var(--sf);border:1px solid var(--bd);border-inline-start:5px solid var(--or);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--mut);margin:10px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.demo code{background:var(--bg);padding:2px 6px;border-radius:4px;font-family:monospace;direction:ltr;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer;background:var(--or);color:var(--ink);transition:all .15s}
+.btn:hover{background:var(--lor)}.btn.s{background:transparent;color:var(--fg);border:1.5px solid var(--bd)}.btn.s:hover{border-color:var(--or)}.btn.d{background:transparent;color:var(--er);border:1.5px solid var(--bd)}.btn.sm{min-height:34px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.c{background:var(--sf);border:1px solid var(--bd);border-top:5px solid var(--or);border-radius:12px;padding:18px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kp .c b{display:block;font-size:38px;font-weight:900;line-height:1.15}.kp .c span{color:var(--mut);font-size:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar{display:grid;grid-template-columns:110px 1fr 30px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.bar i{display:block;height:14px;background:var(--navy);border-radius:7px}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--bd);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:640px}th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--bd);vertical-align:middle}th{font-size:13px;color:var(--mut);background:var(--bg);font-weight:700;white-space:nowrap}tr:last-child td{border:0}
+td .acts{display:flex;gap:6px;flex-wrap:wrap}
+.bg{display:inline-block;padding:1px 10px;border-radius:6px;font-size:13px;font-weight:700;background:var(--bd);white-space:nowrap}
+.bg.ok{background:#18794e22;color:var(--ok)}.bg.or{background:var(--or);color:var(--ink)}.bg.nv{background:var(--navy);color:#fff}.bg.er{background:#d6293e22;color:var(--er)}
+.tl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.tl input,.tl select{min-height:42px;border:1.5px solid var(--bd);background:var(--sf);border-radius:10px;padding:0 12px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:6px 12px;cursor:pointer;font-weight:700;color:var(--mut)}.tabs button.on{color:var(--fg);border-color:var(--or)}
+.emp{text-align:center;padding:40px;color:var(--mut)}
+.md{position:fixed;inset:0;background:#0b1431b3;z-index:90;display:grid;place-items:start center;overflow:auto;padding:30px 14px}
+.md form{background:var(--sf);border-radius:14px;border-top:6px solid var(--or);width:min(760px,100%);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.md h2,.md .fu,.md .ac{grid-column:1/-1}.md .ac{display:flex;gap:10px;justify-content:flex-end}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}label small{color:var(--mut);font-weight:400}
+label input:not([type=checkbox]),label select,label textarea{min-height:44px;border:1.5px solid var(--bd);background:var(--bg);border-radius:10px;padding:8px 12px;width:100%}
+label.bl{display:flex;align-items:center;gap:10px}label.bl input{width:20px;height:20px}
+.er{color:var(--er);font-size:13px;font-style:normal;min-height:0}[aria-invalid=true]{border-color:var(--er)!important}
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;grid-column:1/-1;font-size:14px}.pv div{background:var(--bg);border-radius:8px;padding:8px 12px}.pv b{display:block;font-size:18px}
+.ts{position:fixed;inset-inline:0;inset-block-end:calc(18px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px;z-index:100;pointer-events:none}
+.ts div{pointer-events:auto;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px #0005}.ts button{background:none;border:0;color:var(--lor);font-weight:700;cursor:pointer}
+.mb{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sb{position:fixed;inset:0 auto 0 0;width:270px;z-index:70;transform:translateX(100%);transition:transform .25s;inset-inline:auto 0}.sb.open{transform:none}
+.mb{display:inline-flex}.mn{padding:18px 14px 80px}.g2{grid-template-columns:1fr}.md form{grid-template-columns:1fr}.pv{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sb{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sb" id="sb" aria-label="القائمة الرئيسية">
+<span class="lg"><img src="assets/logo.png" alt="Future Zone Academy"></span>
+<nav id="nv" style="display:grid;gap:4px"></nav>
+<div class="ft">
+  <div class="sync-badge" id="sync-status">
+    <span class="sync-dot" id="sync-dot"></span>
+    <span id="sync-txt">جارِ الفحص...</span>
+  </div>
+  <a class="n" href="index.html" target="_blank" rel="noopener" style="padding:8px 14px">عرض الموقع العام ↗</a>
+  <label style="color:#cdd7f6;font-size:13px">الدور (للصلاحيات)
+    <select id="role">
+      <option value="owner">المالك (كامل الصلاحيات)</option>
+      <option value="editor">محرّر محتوى</option>
+      <option value="support">خدمة عملاء وتواصل</option>
+      <option value="viewer">مشاهد فقط</option>
+    </select>
+  </label>
+  <button class="btn s sm" id="btn-logout" style="color:#fff;border-color:#ffa63d80;background:#ffa63d20;margin-top:4px">تسجيل الخروج 🔒</button>
+  <button class="btn s sm" id="rs" style="color:#fff;border-color:#ffffff40;margin-top:2px">إعادة ضبط البيانات</button>
+</div>
+</aside>
+<main class="mn" id="mn" tabindex="-1"></main>
+</div>
+<div class="ts" id="ts" role="status" aria-live="polite"></div>
+
+<!-- Auth Gate Overlay (Protects direct access to /admin) -->
+<div id="auth-gate" style="position:fixed;inset:0;background:var(--navy);z-index:999;display:none;place-items:center;padding:20px">
+  <form id="auth-form" style="background:var(--sf);color:var(--fg);border-radius:16px;border-top:6px solid var(--or);width:min(420px,100%);padding:28px;display:grid;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)" novalidate>
+    <div style="text-align:center">
+      <img src="assets/logo.png" alt="Future Zone Academy" style="height:64px;margin:0 auto 10px;display:block;object-fit:contain">
+      <h2 style="margin:0;font-size:22px">دخول لوحة الإدارة</h2>
+      <p style="margin:4px 0 0;font-size:14px;color:var(--mut)">أدخل البريد الإلكتروني وكلمة المرور للمتابعة</p>
+    </div>
+    <label>البريد الإلكتروني<input id="gate_email" type="text" dir="ltr" placeholder="www.fza123.com" autocomplete="username"></label>
+    <label>كلمة المرور<input id="gate_pass" type="password" dir="ltr" placeholder="••••••••" autocomplete="current-password"></label>
+    <div id="gate_err" class="er" style="font-weight:700"></div>
+    <button class="btn" type="submit" style="min-height:46px;width:100%">تسجيل الدخول</button>
+    <a href="index.html" style="text-align:center;font-size:13px;color:var(--mut)">← العودة للموقع الرئيسي</a>
+  </form>
+</div>
+
+<!-- Firebase SDK & Config -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>Date.now(),uid=()=>Math.random().toString(36).slice(2,9);
+const money=n=>(+n).toLocaleString('en-US')+' ج.م',fd=d=>d?new Date(d).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'}):'—';
+const nz=s=>String(s||'').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+const dg=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const phOK=p=>/^(\+?20|0)?1[0125]\d{8}$/.test(dg(p).replace(/[\s-]/g,''));
+const intl=p=>'20'+dg(p).replace(/[\s-+]/g,'').replace(/^(20|0)/,'');
+const day=(d,e)=>+new Date(d+(e?'T23:59:59':'T00:00:00')+'+02:00');
+
+// Initial Schema Programs
+const PR=[
+  ['prog','البرمجة','Coding','للمراهقين والكبار'],
+  ['box','الألعاب القتالية','Martial Arts','للمراهقين والكبار'],
+  ['eng','اللغة الإنجليزية','English','من الأطفال إلى الكبار'],
+  ['qur','القرآن الكريم','Holy Quran','للأطفال والكبار'],
+  ['nur','حضانة الأطفال','Kids Nursery','للأطفال في سن الحضانة']
+];
+
+function seed(){
+  const D={
+    programs:PR.map((p,i)=>({id:p[0],name:p[1],en:p[2],aud:p[3],order:i+1,on:true,desc:''})),
+    instructors:[{id:'inst-1',name:'أحمد محمد',title:'كبير مدربي البرمجة',bio:'مهندس برمجيات متخصص في بايثون وتطوير الواجهات',quals:'بكالوريوس حاسبات ومعلومات',consent:true}],
+    courses:[
+      {id:'prog-kids',title:'مستكشف البرمجة للأطفال',slug:'prog-kids',program:'prog',level:'مبتدئ (8-14 سنة)',dur:'8 أسابيع',ses:16,fmt:'حضوري',price:1200,old:1500,status:'published',feat:true,short:'كورس تفاعلي يعلم الأطفال التفكير المنطقي عبر سكراتش وتطوير ألعاب ثنائية الأبعاد.',about:'منهج مصمم خصيصًا للأطفال من 8 إلى 14 سنة مع مشاريع عملية أسبوعية.',learn:'أساسيات التفكير المنطقي\nبناء ألعاب تفاعلية بـ Scratch\nمفاهيم المتغيرات والشروط والحلقات',mods:'الوحدة 1: عالم الخوارزميات\nالوحدة 2: الرسوم والشخصيات\nالوحدة 3: بناء أول لعبة\nالوحدة 4: مشروع التخرج ومعرض المشاريع',pdf:'CS_for_Kids_Checklist.pdf',inst:'inst-1',d2:10,d3:15,sample:false},
+      {id:'prog-flutter',title:'تطوير تطبيقات الموبايل (Flutter)',slug:'prog-flutter',program:'prog',level:'متوسط',dur:'12 أسبوعًا',ses:24,fmt:'مختلط',price:2400,old:2800,status:'published',feat:true,short:'تعلّم بناء تطبيقات احترافية متكاملة لـ Android و iOS باستخدام كود برمجي واحد عبر فلاتر.',about:'دورة شاملة من لغة Dart وحتى إطلاق التطبيق وربطه بقواعد البيانات السحابية.',learn:'إتقان لغة Dart\nبناء واجهات متقدمة بـ Flutter\nإدارة الحالة بـ BLoC\nالربط مع الـ REST APIs',mods:'الوحدة 1: أساسيات Dart\nالوحدة 2: هيكل تطبيقات Flutter\nالوحدة 3: إدارة الحالة\nالوحدة 4: المشروع النهائي المتكامل',pdf:'Flutter_Checklist.pdf',inst:'inst-1',d2:10,d3:15,sample:false},
+      {id:'boxing-fundamentals',title:'أساسيات الملاكمة والدفاع عن النفس',slug:'boxing-fundamentals',program:'box',level:'مبتدئ',dur:'8 أسابيع',ses:24,fmt:'حضوري',price:900,old:1100,status:'published',feat:true,short:'تعلّم وقفة القتال الصحيحة، اللكمات الأساسية، وحركات القدمين لرفع اللياقة وبناء الثقة.',about:'تدريب عملي داخل حلبة مجهزة بمدربين محترفين ومعايير أمان تامة.',learn:'وقفات القتال وحركات المراوغة\nاللكمات المستقيمة والدائرية (Jab, Cross, Hook)\nرفع اللياقة والقدرة الانفجارية',mods:'الوحدة 1: الإحماء وحركات القدمين\nالوحدة 2: ميكانيكا اللكمات\nالوحدة 3: التكنيك الدفاعي والملاكمة بالظل\nالوحدة 4: جلسات تطبيقية واختبار اللياقة',pdf:'',inst:'',d2:10,d3:15,sample:false},
+      {id:'english-conversation',title:'المحادثة الإنجليزية بطلاقة',slug:'english-conversation',program:'eng',level:'متوسط',dur:'10 أسابيع',ses:20,fmt:'مختلط',price:1000,old:1250,status:'published',feat:true,short:'اكسر حاجز الخوف وتحدث الإنجليزية بثقة في مواقف الحياة اليومية ومقابلات العمل.',about:'محاضرات تفاعلية تركز بنسبة 80% على ممارسة الكلام والاستماع الفعلي.',learn:'تنمية الطلاقة والثقة في التحدث\nتوسيع الحصيلة اللغوية اليومية\nإتقان النطق ومخارج الحروف',mods:'الوحدة 1: كسر الجليد والمواقف اليومية\nالوحدة 2: النقاشات والعروض التقديمية\nالوحدة 3: التحضير لمقابلات العمل',pdf:'',inst:'',d2:10,d3:15,sample:false},
+      {id:'quran-hifz',title:'تحفيظ القرآن الكريم مع التجويد',slug:'quran-hifz',program:'qur',level:'جميع المستويات',dur:'مستمرة (شهري)',ses:0,fmt:'مختلط',price:500,old:'',status:'published',feat:true,short:'حلقات قرآنية فردية وجماعية مع معلمين مجازين بالقراءات بأعلى معايير الإتقان.',about:'منهج فردي لكل طالب يراعي قدرته الاستيعابية مع تطبيق عملي لأحكام التجويد.',learn:'الحفظ المتقن مع المراجعة المستمرة\nتطبيق أحكام التجويد عملياً\nفهم معاني الآيات وغرس القيم القرآنية',mods:'المسار 1: التلقين والتصحيح\nالمسار 2: الحفظ الجديد والمراجعة الصغرى والكبرى\nالمسار 3: أحكام التجويد النظرية والتطبيقية',pdf:'',inst:'',d2:10,d3:15,sample:false},
+      {id:'nursery-montessori',title:'برنامج الحضانة وتنمية مهارات الطفل',slug:'nursery-montessori',program:'nur',level:'من 2 إلى 5 سنوات',dur:'شهري',ses:0,fmt:'حضوري',price:1500,old:1800,status:'published',feat:true,short:'بيئة تعليمية وترفيهية آمنة ترتكز على أنشطة منتسوري، وتأسيس اللغات وتنمية الذكاء الاجتماعي.',about:'رعاية متكاملة بإشراف تربوي متخصص، وألعاب تنمية المهارات الحركية واللغوية.',learn:'التأسيس المبكر للحروف والأرقام\nتنمية المهارات الحركية الدقيقة عبر منتسوري\nبناء الشخصية والتفاعل الاجتماعي الإيجابي',mods:'المستوى 1: التكيف والاستكشاف الحسي\nالمستوى 2: التأسيس اللغوي والرياضي المبكر\nالمستوى 3: التأهيل لدخول المدرسة',pdf:'',inst:'',d2:10,d3:15,sample:false}
+    ],
+    groups:[],
+    enrollments:[],
+    offers:[
+      {id:'o1',title:'خصم الحجز المبكر',type:'early',value:15,scope:'all',start:'2026-01-01',end:'2026-12-31',terms:'يسري عند الحجز والدفع قبل موعد بدء الدورة بـ 7 أيام على الأقل.',stackable:false},
+      {id:'o2',title:'عرض الإخوة والأصدقاء',type:'family',value:10,scope:'all',start:'2026-01-01',end:'',terms:'خصم 10% إضافي عند تسجيل شخصين أو أكثر معاً.',stackable:false}
+    ],
+    media:[
+      {id:'m1',title:'صورة قاعة التدريب',kind:'image',program:'prog',course:'prog-kids',alt:'طلاب يتدربون على البرمجة في القاعة',source:'real',people:false,consent:true}
+    ],
+    notes:[],
+    audit:[],
+    settings:{
+      phone:'01008361847',
+      phone2:'01035652793',
+      wa:'01008361847',
+      fb:'https://www.facebook.com/share/1JGLjze4cu/?mibextid=wwXIfr',
+      email:'',
+      addr:'مقر الأكاديمية الرئيسي',
+      hours:'يومياً من 9 صباحاً حتى 9 مساءً (الجمعة بعد الصلاة)',
+      annOn:false,
+      annText:'خصم 15% على جميع دورات الشتاء بمناسبة الافتتاح!',
+      annStart:'2026-11-01',
+      annEnd:'2026-12-31',
+      secStats:false,
+      secPartners:false,
+      secTesti:false,
+      adminEmail:'www.fza123.com',
+      adminPass:'Admin_123'
+    }
+  };
+  return D;
+}
+
+let DB = seed();
+let isAuthed = false;
+let unsubFns = [];
+const clearListeners = () => { while (unsubFns.length) { try { unsubFns.pop()(); } catch (e) {} } };
+
+let SYNC_MODE = 'offline'; // 'firestore' | 'server' | 'offline'
+let fdb = null;
+let fauth = null;
+let ROLE='owner';
+const WR={owner:'*',editor:['programs','courses','groups','offers','instructors','media'],support:['enrollments'],viewer:[]};
+const can=e=>WR[ROLE]=='*'||WR[ROLE].includes(e);
+const live=k=>DB[k].filter(r=>!r.del);
+const by=(k,id)=>DB[k].find(r=>r.id==id);
+const cT=id=>by('courses',id)?.title||'—',pN=id=>by('programs',id)?.name||'—';
+
+const reg=g=>live('enrollments').filter(e=>e.group==g.id&&['confirmed','paid'].includes(e.status)).length;
+const gSt=g=>g.cancelled?['ملغاة','er']:now()<day(g.start)?['مفتوحة للتسجيل','or']:now()>day(g.end,1)?['انتهت','']:['شغّالة','nv'];
+const oSt=o=>now()<day(o.start)?['قادم','or']:(o.end&&now()>day(o.end,1))?['منتهٍ','']:['جارٍ','ok'];
+const ES={new:'جديد',contacted:'تم التواصل',confirmed:'مؤكَّد',paid:'مدفوع',cancelled:'ملغى'};
+const pk=c=>[['فردي',+c.price],['شخصان',Math.round(c.price*(1-(c.d2||0)/100))],['3 أو أكثر',Math.round(c.price*(1-(c.d3||0)/100))]];
+
+function toast(m,undo){
+  const t=document.createElement('div');
+  t.innerHTML=`<span>${esc(m)}</span>`;
+  if(undo){
+    const b=document.createElement('button');
+    b.textContent='تراجع';
+    b.onclick=()=>{undo();t.remove()};
+    t.append(b);
+  }
+  $('#ts').append(t);
+  setTimeout(()=>t.remove(),undo?8000:3200);
+}
+
+// Memory-only state: dynamic business data is never persisted in localStorage/sessionStorage
+const save=()=>{};
+const log=(a,k,r)=>{
+  DB.audit.unshift({at:now(),who:ROLE,a,k,r:r?.title||r?.name||r?.id||''});
+  DB.audit.length=Math.min(DB.audit.length,200);
+};
+
+// --- Multi-Backend Sync Engine (Firebase Firestore + Local Python Server + Offline) ---
+const API = {
+  async init() {
+    // 1. Try Firebase Firestore + Auth (in-memory persistence) first if configured
+    if (typeof isFirebaseConfigured === 'function' && isFirebaseConfigured()) {
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(window.FZA_FIREBASE_CONFIG);
+        fdb = firebase.firestore();
+        if (typeof firebase.auth === 'function') {
+          fauth = firebase.auth();
+          await fauth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+        }
+        SYNC_MODE = 'firestore';
+        this.updateStatus('fb', 'متصل بـ Firebase Firestore (مزامنة سحابية لحظية)');
+        return;
+      } catch (fErr) {
+        console.warn("Firestore init failed, falling back:", fErr);
+      }
+    }
+
+    // 2. Try Local Python Server
+    if (location.protocol.startsWith('http')) {
+      try {
+        const h = await fetch('/api/health');
+        if (h.ok) {
+          SYNC_MODE = 'server';
+          this.updateStatus('ok', 'متصل بالخادم المحلي (SQLite API)');
+          await this.loadFromServer();
+          return;
+        }
+      } catch (sErr) {}
+    }
+
+    // 3. Fallback to LocalStorage
+    SYNC_MODE = 'offline';
+    this.updateStatus('offline', 'وضع غير متصل (تخزين المتصفح)');
+  },
+
+  updateStatus(state, text) {
+    const dot = $('#sync-dot'), txt = $('#sync-txt');
+    if (dot && txt) {
+      dot.className = 'sync-dot' + (state == 'fb' ? ' fb' : (state == 'ok' ? '' : ' offline'));
+      txt.textContent = text;
+    }
+  },
+
+  setupFirestoreListeners() {
+    clearListeners();
+    // Live enrollments listener
+    unsubFns.push(fdb.collection('enrollments').onSnapshot(snap => {
+      const arr = [];
+      snap.forEach(d => {
+        const item = d.data();
+        arr.push({ id: d.id, ...item, at: item.created_at || now() });
+      });
+      DB.enrollments = arr.sort((a,b)=>b.at - a.at);
+      route();
+    }));
+
+    // Live courses listener
+    unsubFns.push(fdb.collection('courses').onSnapshot(snap => {
+      if (!snap.empty) {
+        const arr = [];
+        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+        DB.courses = arr;
+        route();
+      }
+    }));
+
+    // Live groups listener
+    unsubFns.push(fdb.collection('groups').onSnapshot(snap => {
+      if (!snap.empty) {
+        const arr = [];
+        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+        DB.groups = arr;
+        route();
+      }
+    }));
+
+    // Live settings listener
+    unsubFns.push(fdb.collection('settings').doc('general').onSnapshot(doc => {
+      if (doc.exists) {
+        Object.assign(DB.settings, doc.data());
+      }
+    }));
+  },
+
+  async loadFromServer() {
+    const [st, pr, co, gr, en, of, ins, au] = await Promise.all([
+      fetch('/api/settings').then(r=>r.json()).catch(()=>null),
+      fetch('/api/programs').then(r=>r.json()).catch(()=>null),
+      fetch('/api/courses').then(r=>r.json()).catch(()=>null),
+      fetch('/api/groups').then(r=>r.json()).catch(()=>null),
+      fetch('/api/enrollments').then(r=>r.json()).catch(()=>null),
+      fetch('/api/offers').then(r=>r.json()).catch(()=>null),
+      fetch('/api/instructors').then(r=>r.json()).catch(()=>null),
+      fetch('/api/audit').then(r=>r.json()).catch(()=>null)
+    ]);
+
+    if (pr) DB.programs = pr.map(p=>({id:p.id,name:p.name,en:p.name_en,aud:p.target_audience,order:p.order_num,on:!!p.is_active,desc:p.description||''}));
+    if (st) {
+      Object.assign(DB.settings, {
+        phone: st.phone_primary || '01008361847',
+        phone2: st.phone_secondary || '01035652793',
+        wa: st.whatsapp || '01008361847',
+        fb: st.facebook_url || '',
+        email: st.email || '',
+        addr: st.address || '',
+        hours: st.working_hours || '',
+        annOn: st.announcement_active === '1' || st.announcement_active === true,
+        annText: st.announcement_text || '',
+        annStart: st.announcement_start || '',
+        annEnd: st.announcement_end || '',
+        adminEmail: st.admin_email || DB.settings.adminEmail || 'www.fza123.com',
+        adminPass: st.admin_password || DB.settings.adminPass || 'Admin_123'
+      });
+    }
+    if (co) {
+      DB.courses = co.map(c=>({
+        id: c.id, title: c.title, slug: c.slug || c.id, program: c.program_id,
+        level: c.level||'مبتدئ', dur: c.duration||'', ses: c.sessions_count||0,
+        fmt: c.format||'حضوري', price: c.price||0, old: c.old_price||'',
+        status: c.status||'published', feat: !!c.is_featured,
+        short: c.short_desc||'', about: c.about||'', learn: c.learning_outcomes||'',
+        mods: Array.isArray(c.curriculum)?c.curriculum.join('\n'):(c.curriculum||''),
+        pdf: c.pdf_url||'', inst: c.instructor_id||'', d2: c.discount_2_pax??10, d3: c.discount_3_pax??15,
+        sample: !!c.is_sample, start_date: c.start_date||''
+      }));
+    }
+    if (gr) {
+      DB.groups = gr.map(g=>({
+        id: g.id, course: g.course_id, name: g.name, start: g.start_date,
+        end: g.end_date, days: g.schedule||'', cap: g.capacity||12, min: g.min_students||8,
+        cancelled: !!g.is_cancelled, enrolled: g.enrolled_count||0
+      }));
+    }
+    if (en) {
+      DB.enrollments = en.map(e=>({
+        id: e.id, name: e.name, phone: e.phone, course: e.course_id, group: e.group_id,
+        pkg: e.package||'فردي', status: e.status||'new', parent: !!e.is_parent,
+        child: e.child_info||'', note: e.internal_notes||'', at: e.created_at||now(), sample: !!e.is_sample
+      }));
+    }
+    if (of) {
+      DB.offers = of.map(o=>({
+        id: o.id, title: o.title, type: o.type||'percent', value: o.value||10,
+        scope: o.scope||'all', start: o.start_date, end: o.end_date||'', terms: o.terms||'', stackable: !!o.is_stackable
+      }));
+    }
+    save();
+    route();
+  },
+
+  async mutate(collection, id, action, data) {
+    if (SYNC_MODE === 'firestore' && fdb) {
+      try {
+        const col = fdb.collection(collection);
+        if (action === 'set' || action === 'add') {
+          await col.doc(id).set(data);
+        } else if (action === 'update') {
+          await col.doc(id).update(data);
+        } else if (action === 'delete') {
+          await col.doc(id).delete();
+        }
+      } catch (err) {
+        console.error("Firestore error:", err);
+      }
+    } else if (SYNC_MODE === 'server') {
+      try {
+        let method = action === 'delete' ? 'DELETE' : (action === 'update' ? 'PUT' : 'POST');
+        let url = collection === 'settings' ? '/api/settings' : (`/api/${collection}` + (id && action !== 'add' ? `/${id}` : ''));
+        await fetch(url, {
+          method,
+          headers: {'Content-Type': 'application/json'},
+          body: data ? JSON.stringify(data) : undefined
+        });
+      } catch (err) {
+        console.error("Server API error:", err);
+      }
+    }
+  },
+
+  async seedToFirebase(silent = false) {
+    if (!fdb) {
+      if (!silent) alert("يرجى ضبط إعدادات فايربيز أولاً في ملف firebase-config.js لتمكين المزامنة السحابية.");
+      return;
+    }
+    if (!silent && !confirm("هل تريد رفع جميع بيانات الأكاديمية (الدورات، المجموعات، العروض، الإعدادات) إلى قاعدة بيانات Firebase Firestore السحابية؟")) return;
+
+    try {
+      if (!silent) toast("جاري رفع البيانات إلى فايربيز...");
+      // 1. Settings
+      await fdb.collection('settings').doc('general').set(DB.settings);
+
+      // 2. Courses
+      for (const c of DB.courses) {
+        await fdb.collection('courses').doc(c.id).set(c);
+      }
+      // 3. Groups
+      for (const g of DB.groups) {
+        await fdb.collection('groups').doc(g.id).set(g);
+      }
+      // 4. Offers
+      for (const o of DB.offers) {
+        await fdb.collection('offers').doc(o.id).set(o);
+      }
+      // 5. Instructors
+      for (const i of DB.instructors) {
+        await fdb.collection('instructors').doc(i.id).set(i);
+      }
+      // 6. Programs
+      for (const p of DB.programs) {
+        await fdb.collection('programs').doc(p.id).set(p);
+      }
+
+      toast("✅ تم رفع جميع البيانات بنجاح إلى Firebase Firestore!");
+    } catch (e) {
+      console.error(e);
+      alert("حدث خطأ أثناء الرفع: " + e.message);
+    }
+  }
+};
+
+// Schema Definition
+const oPr=()=>DB.programs.map(p=>[p.id,p.name]);
+const oCo=(e)=>(e?[['','—']]:[]).concat(live('courses').map(c=>[c.id,c.title]));
+const oGr=()=>[['','—']].concat(live('groups').map(g=>[g.id,cT(g.course)+' · '+g.name]));
+
+const E={
+courses:{
+  t:'الدورات',one:'دورة',
+  f:[
+    {k:'title',l:'عنوان الدورة',t:'text',req:1},
+    {k:'slug',l:'الرابط (slug)',t:'text',h:'حروف إنجليزية وشرطات'},
+    {k:'program',l:'البرنامج / الأكاديمية',t:'sel',o:oPr,req:1},
+    {k:'status',l:'الحالة',t:'sel',o:()=>[['published','منشور'],['draft','مسودة'],['archived','مؤرشف']]},
+    {k:'level',l:'المستوى',t:'text'},
+    {k:'fmt',l:'الشكل',t:'sel',o:()=>[['حضوري','حضوري'],['أونلاين','أونلاين'],['مختلط','مختلط']]},
+    {k:'dur',l:'المدة',t:'text'},
+    {k:'ses',l:'عدد الجلسات',t:'num'},
+    {k:'price',l:'السعر (ج.م)',t:'num',req:1},
+    {k:'old',l:'السعر السابق (اختياري)',t:'num',h:'يظهر مشطوباً عند وجود خصم'},
+    {k:'d2',l:'خصم باقة شخصين %',t:'num'},
+    {k:'d3',l:'خصم باقة 3 أشخاص+ %',t:'num'},
+    {k:'inst',l:'المدرّس المسؤول',t:'sel',o:()=>[['','—']].concat(live('instructors').map(i=>[i.id,i.name]))},
+    {k:'start_date',l:'تاريخ بدء الكورس (للعد التنازلي)',t:'date',h:'يظهر عداد تنازلي في صفحة الكورس حتى هذا التاريخ'},
+    {k:'pdf',l:'ملف المنهج (PDF)',t:'text',h:'مثال: CS_for_Kids_Checklist.pdf'},
+    {k:'short',l:'وصف مختصر',t:'text',full:1},
+    {k:'about',l:'نبذة تفصيلية عن الدورة',t:'area',full:1},
+    {k:'learn',l:'ماذا سيتعلم الطالب (سطر لكل نقطة)',t:'area',full:1},
+    {k:'mods',l:'الوحدات والمنهج (سطر لكل وحدة)',t:'area',r:4,full:1},
+    {k:'feat',l:'دورة مميزة تظهر في الواجهة',t:'bool'}
+  ],
+  heads:['الدورة','البرنامج','السعر','الحالة'],
+  row:r=>[`<b>${esc(r.title)}</b>${r.sample?' <span class="bg">تجريبي</span>':''}`,pN(r.program),(r.old?`<s style="color:var(--mut)">${money(r.old)}</s> `:'')+money(r.price),`<span class="bg ${r.status=='published'?'ok':''}">${{draft:'مسودة',published:'منشور',archived:'مؤرشف'}[r.status]||r.status}</span>`],
+  def:()=>({status:'published',fmt:'حضوري',d2:10,d3:15,feat:false}),
+  v(r,er){
+    if(r.old!==''&&+r.old<=+r.price)er.old='السعر السابق يجب أن يكون أكبر من السعر الحالي.';
+    if(r.slug&&!/^[a-z0-9-]+$/.test(r.slug))er.slug='استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات فقط.';
+    if(r.slug&&DB.courses.some(x=>!x.del&&x.id!=r.id&&x.slug==r.slug))er.slug='هذا الرابط مستخدم في دورة أخرى.';
+    if(r.status=='published'&&!r.title)er.title='العنوان مطلوب.';
+  },
+  extra:true,dup:true
+},
+programs:{
+  t:'البرامج والأكاديميات',one:'برنامج',
+  f:[
+    {k:'name',l:'اسم الأكاديمية (عربي)',t:'text',req:1},
+    {k:'en',l:'الاسم الإنجليزي',t:'text'},
+    {k:'aud',l:'الفئة المستهدفة',t:'text'},
+    {k:'order',l:'ترتيب العرض',t:'num'},
+    {k:'desc',l:'نبذة تعريفية',t:'area',full:1},
+    {k:'on',l:'تفعيل وظهور في الموقع',t:'bool'}
+  ],
+  heads:['البرنامج','الفئة','الدورات','الظهور'],
+  row:r=>[`<b>${esc(r.name)}</b> <span style="direction:ltr;display:inline-block;color:var(--mut)">${esc(r.en)}</span>`,esc(r.aud),live('courses').filter(c=>c.program==r.id).length,r.on?'<span class="bg ok">ظاهر</span>':'<span class="bg">مخفي</span>'],
+  def:()=>({on:true,order:DB.programs.length+1})
+},
+groups:{
+  t:'المجموعات والمواعيد',one:'مجموعة',
+  f:[
+    {k:'course',l:'الدورة التابعة لها',t:'sel',o:()=>oCo(0),req:1},
+    {k:'name',l:'اسم المجموعة',t:'text',req:1},
+    {k:'start',l:'تاريخ البداية',t:'date',req:1},
+    {k:'end',l:'تاريخ النهاية',t:'date',req:1},
+    {k:'days',l:'الأيام والمواعيد',t:'text',full:1},
+    {k:'cap',l:'السعة القصوى (طلاب)',t:'num',req:1},
+    {k:'min',l:'الحد الأدنى لاكتمال المجموعة',t:'num',req:1},
+    {k:'cancelled',l:'إلغاء المجموعة',t:'bool'}
+  ],
+  heads:['الدورة / المجموعة','البداية','المسجّلون','متبقٍّ للبدء','الحالة'],
+  row:r=>{
+    const n=reg(r),s=gSt(r);
+    return[`<b>${esc(cT(r.course))}</b><br><small>${esc(r.name)} · ${esc(r.days)}</small>`,fd(r.start),`${n} / ${r.cap}`,Math.max(0,r.min-n),`<span class="bg ${s[1]}">${s[0]}</span>`]
+  },
+  def:()=>({cap:12,min:8,cancelled:false}),
+  v(r,er){
+    if(!Number.isInteger(+r.cap)||+r.cap<1)er.cap='السعة رقم صحيح أكبر من 0.';
+    else if(+r.min<1||+r.min>+r.cap)er.min='الحد الأدنى بين 1 والسعة.';
+    if(r.start&&r.end&&r.end<r.start)er.end='تاريخ النهاية قبل البداية.'
+  },
+  note:'المسجّلون = الطلبات بحالة «مؤكَّد» أو «مدفوع»، والحالة تُحسب تلقائياً من التواريخ.'
+},
+enrollments:{
+  t:'طلبات التسجيل والتواصل',one:'طلب',
+  f:[
+    {k:'name',l:'الاسم (الطالب أو ولي الأمر)',t:'text',req:1},
+    {k:'phone',l:'الهاتف (موبايل مصري)',t:'tel',req:1},
+    {k:'parent',l:'التسجيل عن طريق ولي الأمر',t:'bool'},
+    {k:'child',l:'بيانات الطفل وسنّه',t:'text'},
+    {k:'course',l:'الدورة',t:'sel',o:()=>oCo(0),req:1},
+    {k:'group',l:'المجموعة',t:'sel',o:oGr},
+    {k:'pkg',l:'الباقة',t:'sel',o:()=>[['فردي','فردي'],['شخصان','شخصان'],['3 أو أكثر','3 أو أكثر']]},
+    {k:'status',l:'الحالة',t:'sel',o:()=>Object.entries(ES)},
+    {k:'note',l:'ملاحظات داخلية',t:'area',full:1}
+  ],
+  heads:['الاسم','الدورة','الهاتف','الباقة','الحالة','إجراء'],
+  row:r=>[
+    `<b>${esc(r.name)}</b>${r.parent?' <span class="bg">ولي أمر</span>':''}${r.child?`<br><small style="color:var(--mut)">الطفل: ${esc(r.child)}</small>`:''}<br><small style="color:var(--mut)">${fd(r.at)}</small>`,
+    esc(cT(r.course)),
+    `<span dir="ltr">${esc(r.phone)}</span>`,
+    esc(r.pkg||'فردي'),
+    `<select data-st="${r.id}" aria-label="الحالة" ${can('enrollments')?'':'disabled'}>${Object.entries(ES).map(([k,v])=>`<option value="${k}"${k==r.status?' selected':''}>${v}</option>`).join('')}</select>`,
+    `<div class="acts">
+      <a class="btn sm s" target="_blank" rel="noopener" href="https://wa.me/${intl(r.phone)}?text=${encodeURIComponent('مرحبًا '+r.name+'، معك أكاديمية فيوتشر زون (FZA) بخصوص دورة «'+cT(r.course)+'».')}">واتساب</a>
+      <a class="btn sm s" href="tel:${esc(r.phone)}">اتصال</a>
+      <button class="btn sm d" data-de="${r.id}" ${can('enrollments')?'':'disabled'}>حذف</button>
+    </div>`
+  ],
+  def:()=>({status:'new',pkg:'فردي',parent:false,at:now()}),
+  v(r,er){
+    if(r.name&&r.name.trim().length<3)er.name='اكتب اسمًا من 3 أحرف على الأقل.';
+    if(r.phone&&!phOK(r.phone))er.phone='رقم موبايل مصري غير صحيح، مثال: 01012345678.';
+  },
+  tabs:true
+},
+offers:{
+  t:'العروض والخصومات',one:'عرض',
+  f:[
+    {k:'title',l:'عنوان العرض',t:'text',req:1},
+    {k:'type',l:'النوع',t:'sel',o:()=>[['percent','نسبة خصم %'],['fixed','مبلغ ثابت (ج.م)'],['early','حجز مبكر'],['family','عائلي / أصدقاء'],['limited','حملة محدودة']]},
+    {k:'value',l:'القيمة (% أو ج.م)',t:'num',req:1},
+    {k:'scope',l:'ينطبق على',t:'sel',o:()=>[['all','كل الدورات']].concat(oCo(0))},
+    {k:'start',l:'البداية',t:'date',req:1},
+    {k:'end',l:'النهاية (اختياري)',t:'date'},
+    {k:'terms',l:'الشروط والأحكام',t:'area',full:1},
+    {k:'stackable',l:'يمكن جمعه مع عروض أخرى',t:'bool'}
+  ],
+  heads:['العرض','الخصم','ينطبق على','الفترة','الحالة'],
+  row:r=>{
+    const s=oSt(r);
+    return[`<b>${esc(r.title)}</b>`,['percent','early','family','limited'].includes(r.type)?r.value+'%':money(r.value),r.scope=='all'?'كل الدورات':esc(cT(r.scope)),`${fd(r.start)} ← ${r.end?fd(r.end):'مفتوح'}`,`<span class="bg ${s[1]}">${s[0]}</span>`]
+  },
+  def:()=>({type:'percent',scope:'all',stackable:false}),
+  v(r,er){
+    if(r.end&&r.start&&r.end<r.start)er.end='النهاية قبل البداية.';
+    if(+r.value<=0)er.value='القيمة يجب أن تكون أكبر من 0.';
+  }
+},
+instructors:{
+  t:'طاقم المدربين والمعلمين',one:'مدرّس',
+  f:[
+    {k:'name',l:'اسم المدرّس / المدرب',t:'text',req:1},
+    {k:'title',l:'اللقب والتخصص',t:'text'},
+    {k:'quals',l:'المؤهلات والخبرات',t:'text',full:1},
+    {k:'bio',l:'نبذة تعريفية',t:'area',full:1},
+    {k:'consent',l:'موافقة على نشر البيانات والصورة',t:'bool'}
+  ],
+  heads:['المدرّس','اللقب','الدورات المسندة','حالة النشر'],
+  row:r=>[`<b>${esc(r.name)}</b>`,esc(r.title),live('courses').filter(c=>c.inst==r.id).length,r.consent?'<span class="bg ok">مصرّح للنشر</span>':'<span class="bg er">بلا تصريح</span>'],
+  def:()=>({consent:false})
+},
+media:{
+  t:'معرض الصور والوسائط',one:'وسيط',
+  f:[
+    {k:'title',l:'العنوان',t:'text',req:1},
+    {k:'kind',l:'النوع',t:'sel',o:()=>[['image','صورة'],['video','فيديو']]},
+    {k:'program',l:'البرنامج',t:'sel',o:oPr},
+    {k:'course',l:'الدورة',t:'sel',o:()=>oCo(1)},
+    {k:'alt',l:'النص البديل (عربي)',t:'text',req:1,full:1},
+    {k:'source',l:'المصدر',t:'sel',o:()=>[['real','حقيقي موثق'],['licensed','مرخّص']]},
+    {k:'people',l:'تظهر فيها وجوه أشخاص',t:'bool'},
+    {k:'consent',l:'موافقة موثقة على نشر الصورة',t:'bool'}
+  ],
+  heads:['العنوان','البرنامج / الدورة','المصدر','حالة النشر'],
+  row:r=>[`<b>${esc(r.title)}</b><br><small>${esc(r.alt)}</small>`,pN(r.program)+(r.course?' · '+esc(cT(r.course)):''),{real:'حقيقي',licensed:'مرخّص'}[r.source]||r.source,r.people&&!r.consent?'<span class="bg er">غير منشورة (بلا موافقة)</span>':'<span class="bg ok">جاهزة للنشر</span>'],
+  def:()=>({kind:'image',source:'real',people:false,consent:false})
+}
+};
+
+// Navigation
+const NAV=[
+  ['overview','نظرة عامة'],
+  ['courses','الدورات'],
+  ['groups','المجموعات'],
+  ['enrollments','الطلبات'],
+  ['offers','العروض'],
+  ['programs','البرامج'],
+  ['instructors','المدرّسون'],
+  ['media','الوسائط'],
+  ['notifs','الإشعارات'],
+  ['site-config','إعدادات الموقع'],
+  ['audit','سجل التدقيق']
+];
+
+let TAB='all',Q='';
+
+function nav(){
+  const r=location.hash.slice(1)||'overview',n=live('enrollments').filter(e=>e.status=='new').length;
+  $('#nv').innerHTML=NAV.map(([k,t])=>`<a class="n${k==r?' on':''}" href="#${k}">${t}${k=='enrollments'&&n?`<span class="bd">${n}</span>`:''}</a>`).join('')
+}
+
+const head=(t,btn='')=>`<div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn s mb" id="mbt" aria-label="القائمة">☰</button><h1>${t}</h1></div><div>${btn}</div></div>
+<div class="demo" style="${SYNC_MODE=='firestore'?'border-inline-start-color:#f28c1e':(SYNC_MODE=='server'?'border-inline-start-color:var(--ok)':'')}">
+  <span>${SYNC_MODE=='firestore'?'🔥 <b>متصل بـ Firebase Firestore سحابياً.</b> التعديلات تتم وتنعكس فوراً على الموقع الرئيسي والزوار في كل العالم دون سيرفر.':(SYNC_MODE=='server'?'🟢 <b>متصل بالخادم المحلي (SQLite API).</b> التعديلات تُحفظ في <code>fza.db</code>.':'🟡 <b>وضع غير متصل:</b> البيانات تُحفظ في التخزين المحلي للمتصفح.')} ${WR[ROLE]!='*'?` الدور الحالي «${$('#role').selectedOptions[0].text}».`:''}</span>
+  <span class="bg ${SYNC_MODE=='firestore'?'or':(SYNC_MODE=='server'?'ok':'')}">${SYNC_MODE.toUpperCase()}</span>
+</div>`;
+
+function route(){
+  const r=location.hash.slice(1)||'overview';
+  nav();
+  $('#sb').classList.remove('open');
+  const m=$('#mn');
+  if(r=='overview')m.innerHTML=overview();
+  else if(E[r])m.innerHTML=list(r);
+  else if(r=='notifs')m.innerHTML=notifs();
+  else if(r=='site-config')m.innerHTML=cfg();
+  else if(r=='audit')m.innerHTML=audit();
+  else m.innerHTML=head('غير موجود')+'<div class="emp">الصفحة غير موجودة.</div>';
+  $('#mbt')&&($('#mbt').onclick=()=>$('#sb').classList.add('open'));
+  bind(r);
+}
+
+function overview(){
+  const en=live('enrollments'),gs=live('groups'),open=gs.filter(g=>gSt(g)[0]=='مفتوحة للتسجيل'),fill=open.length?Math.round(open.reduce((a,g)=>a+reg(g)/g.cap,0)/open.length*100):0;
+  const mx=Math.max(1,...PR.map(p=>en.filter(e=>by('courses',e.course)?.program==p[0]).length));
+  const need=open.filter(g=>reg(g)<g.min&&(day(g.start)-now())<30*864e5&&day(g.start)>now()).map(g=>`<li>${esc(cT(g.course))} · ${esc(g.name)}: تنقصها <b>${g.min-reg(g)}</b> طلاب لاكتمال الحد الأدنى (تبدأ ${fd(g.start)})</li>`);
+  const miss=live('courses').filter(c=>c.status=='published'&&(!c.pdf||!c.inst)).map(c=>`<li>${esc(c.title)}: ${[!c.pdf&&'بلا ملف PDF',!c.inst&&'بلا مدرّس'].filter(Boolean).join('، ')}</li>`);
+  return head('نظرة عامة')+`<div class="kp">
+    <div class="c"><b>${en.filter(e=>e.status=='new').length}</b><span>طلبات جديدة بانتظار الرد</span></div>
+    <div class="c"><b>${en.length}</b><span>إجمالي طلبات التسجيل</span></div>
+    <div class="c"><b>${open.length}</b><span>مجموعات مفتوحة للتسجيل</span></div>
+    <div class="c"><b>${fill}%</b><span>متوسط نسبة امتلاء المجموعات</span></div>
+  </div>
+  <div class="g2">
+    <div class="c"><h2>الطلبات الموزعة حسب الأكاديمية</h2>${PR.map(p=>{const n=en.filter(e=>by('courses',e.course)?.program==p[0]).length;return`<div class="bar"><span>${p[1]}</span><i style="width:${n/mx*100}%;min-width:4px"></i><b>${n}</b></div>`}).join('')}</div>
+    <div class="c"><h2>تنبيهات المجموعات</h2><ul style="margin:0;padding-inline-start:20px;display:grid;gap:6px">${need.join('')||'<li style="list-style:none;color:var(--mut)">جميع المجموعات المفتوحة مكتملة أو في موعد آمن.</li>'}</ul><h2 style="margin-top:16px">نواقص الدورات المنشورة</h2><ul style="margin:0;padding-inline-start:20px;display:grid;gap:6px">${miss.slice(0,6).join('')||'<li style="list-style:none;color:var(--mut)">جميع الدورات مستوفية البيانات.</li>'}</ul></div>
+  </div>`;
+}
+
+function list(k){
+  const e=E[k],W=can(k);
+  let rows=live(k);
+  if(e.tabs&&TAB!='all')rows=rows.filter(r=>r.status==TAB);
+  if(Q)rows=rows.filter(r=>nz(JSON.stringify(Object.values(r))).includes(nz(Q)));
+  if(k=='enrollments')rows.sort((a,b)=>b.at-a.at);
+
+  const actionsHeader = `
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      ${k=='enrollments'?`<button class="btn sm s" id="btn-csv">تصدير Excel / CSV 📥</button>`:''}
+      <button class="btn" id="add" ${W?'':'disabled title="ليس لديك صلاحية"'}>+ إضافة ${e.one}</button>
+    </div>
+  `;
+
+  return head(e.t, actionsHeader)+(e.note?`<p style="color:var(--mut);margin:0 0 6px">${e.note}</p>`:'')+
+  `<div class="tl">
+    <input id="q" type="search" placeholder="بحث سريع..." aria-label="بحث" value="${esc(Q)}">
+    ${e.tabs?`<div class="tabs">${[['all','الكل'],...Object.entries(ES)].map(([a,b])=>`<button data-t="${a}" class="${a==TAB?'on':''}">${b}${a=='all'?'':' ('+live(k).filter(r=>r.status==a).length+')'}</button>`).join('')}</div>`:''}
+  </div>`+
+  `<div class="tw"><table><thead><tr>${e.heads.map(h=>`<th>${h}</th>`).join('')}${k=='enrollments'?'':'<th>إجراءات</th>'}</tr></thead><tbody>
+  ${rows.map(r=>`<tr>${e.row(r).map(c=>`<td>${c}</td>`).join('')}${k=='enrollments'?'':`<td><div class="acts"><button class="btn sm s" data-e="${r.id}" ${W?'':'disabled'}>تعديل</button>${e.dup?`<button class="btn sm s" data-c="${r.id}" ${W?'':'disabled'}>نسخ</button>`:''}<button class="btn sm d" data-d="${r.id}" ${W?'':'disabled'}>حذف</button></div></td>`}</tr>`).join('')||`<tr><td colspan="9"><div class="emp">لا توجد عناصر مطابقة. ${W?'أضف عنصرًا جديدًا من الزر أعلاه.':''}</div></td></tr>`}
+  </tbody></table></div>`+(k=='enrollments'?'<p style="color:var(--mut);font-size:14px;margin-top:8px">يمكنك تغيير حالة أي طلب مباشرة من القائمة، أو الضغط على اسمه لتعديل الملاحظات.</p>':'');
+}
+
+function fld(f,v){
+  const id='f_'+f.k;let c;
+  if(f.t=='area')c=`<textarea id="${id}" rows="${f.r||3}">${esc(v??'')}</textarea>`;
+  else if(f.t=='sel')c=`<select id="${id}">${f.o().map(([a,b])=>`<option value="${esc(a)}"${a==v?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+  else if(f.t=='bool')c=`<input type="checkbox" id="${id}" ${v?'checked':''}>`;
+  else c=`<input id="${id}" type="${{num:'number',date:'date'}[f.t]||(f.t=='tel'?'tel':'text')}" value="${esc(v??'')}" ${f.t=='num'?'min="0" step="any" inputmode="decimal"':''} ${f.t=='tel'?'dir="ltr" inputmode="tel"':''}>`;
+  return `<label class="${f.full?'fu':''}${f.t=='bool'?' bl':''}"><span>${f.l}${f.req?' *':''}</span>${c}${f.h?`<small>${f.h}</small>`:''}<em class="er" id="e_${f.k}"></em></label>`
+}
+
+function collect(fs){
+  const o={};
+  fs.forEach(f=>{
+    const el=$('#f_'+f.k);
+    o[f.k]=f.t=='bool'?el.checked:f.t=='num'?(el.value===''?'':+el.value):el.value.trim()
+  });
+  return o;
+}
+
+function form(k,row){
+  const e=E[k],isN=!row,r=row||{id:uid(),...e.def?.()};
+  const md=document.createElement('div');
+  md.className='md';md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');
+  md.innerHTML=`<form novalidate><h2>${isN?'إضافة':'تعديل'} ${e.one}</h2>${e.f.map(f=>fld(f,r[f.k])).join('')}${k=='courses'?'<div class="pv" id="pv"></div>':''}<div class="ac"><button type="button" class="btn s" id="cx">إلغاء</button><button class="btn" type="submit">حفظ التغييرات</button></div></form>`;
+  document.body.append(md);
+  
+  const fm=$('form',md),close=()=>{md.remove();document.removeEventListener('keydown',kd)},kd=ev=>{if(ev.key=='Escape')close()};
+  document.addEventListener('keydown',kd);
+  $('#cx',md).onclick=close;
+  md.onclick=ev=>{if(ev.target==md)close()};
+
+  const pv=()=>{
+    if(k!='courses')return;
+    const o=collect(e.f);
+    $('#pv').innerHTML=pk(o.price===''?{price:0,d2:0,d3:0}:o).map(p=>`<div><small>سعر الفرد: ${p[0]}</small><b>${money(p[1])}</b></div>`).join('')
+  };
+  pv();
+  fm.oninput=pv;
+
+  fm.onsubmit=async ev=>{
+    ev.preventDefault();
+    const o=collect(e.f),er={};
+    e.f.forEach(f=>{
+      if(f.req&&(o[f.k]===''||o[f.k]==null))er[f.k]='هذا الحقل مطلوب.';
+      if(f.t=='num'&&o[f.k]!==''&&o[f.k]<0)er[f.k]='لا يمكن أن يكون سالبًا.';
+    });
+    e.v&&e.v({...r,...o},er);
+    e.f.forEach(f=>{
+      const el=$('#f_'+f.k,md);
+      $('#e_'+f.k,md).textContent=er[f.k]||'';
+      el.setAttribute('aria-invalid',!!er[f.k])
+    });
+    const bad=Object.keys(er)[0];
+    if(bad){$('#f_'+bad,md).focus();return}
+
+    if(isN){
+      if(k=='courses'&&!o.slug)o.slug=r.id;
+      Object.assign(r,o);
+      if(k=='courses')r.id=r.slug||r.id;
+      DB[k].unshift(r);
+      API.mutate(k, r.id, 'add', r);
+    } else {
+      Object.assign(r,o);
+      API.mutate(k, r.id, 'update', r);
+    }
+    
+    log(isN?'إضافة':'تعديل',k,r);
+    save();close();toast('تم حفظ التغييرات بنجاح');route();
+  };
+  $('input,select,textarea',md).focus();
+}
+
+function bind(r){
+  const k=r,e=E[k];
+  if(!e)return;
+  $('#add')&&($('#add').onclick=()=>form(k));
+  $('#q')&&($('#q').oninput=ev=>{
+    Q=ev.target.value;
+    const p=ev.target.selectionStart;
+    route();
+    const q=$('#q');
+    q.focus();q.setSelectionRange(p,p);
+  });
+  $$('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;route()});
+  $$('[data-e]').forEach(b=>b.onclick=()=>form(k,by(k,b.dataset.e)));
+  $$('[data-c]').forEach(b=>b.onclick=()=>{
+    const s=by(k,b.dataset.c),n={...s,id:s.id+'-copy-'+uid().slice(0,3),slug:s.id+'-copy-'+uid().slice(0,3),title:s.title+' (نسخة)',status:'draft',sample:false};
+    DB[k].unshift(n);
+    API.mutate(k, n.id, 'add', n);
+    log('نسخ',k,n);save();toast('تم إنشاء نسخة كمسودة');route();
+  });
+  $$('[data-d]').forEach(b=>b.onclick=()=>{
+    const s=by(k,b.dataset.d);
+    s.del=true;
+    API.mutate(k, s.id, 'delete');
+    log('حذف',k,s);save();
+    toast('تم الحذف',()=>{s.del=false;log('تراجع عن حذف',k,s);API.mutate(k, s.id, 'set', s);save();route()});
+    route();
+  });
+  $$('[data-de]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.de;
+    if(confirm('هل أنت متأكد من حذف هذا الطلب؟')){
+      DB.enrollments = DB.enrollments.filter(x=>x.id!=id);
+      API.mutate('enrollments', id, 'delete');
+      log('حذف طلب','enrollments',{id});
+      save();toast('تم حذف الطلب');route();
+    }
+  });
+  $$('[data-st]').forEach(s=>s.onchange=()=>{
+    const x=by('enrollments',s.dataset.st);
+    if(x){
+      x.status=s.value;
+      API.mutate('enrollments', x.id, 'update', {status:s.value});
+      log('تغيير حالة طلب','enrollments',x);
+      save();toast('تم تحديث حالة الطلب إلى «'+ES[s.value]+'»');nav();
+    }
+  });
+  if(k=='enrollments'){
+    $$('tbody tr td:first-child b').forEach((b,i)=>{
+      b.style.cursor=can(k)?'pointer':'default';
+      b.onclick=()=>{
+        if(can(k)){
+          const rowEl=b.closest('tr');
+          const stEl=rowEl.querySelector('[data-st]');
+          if(stEl)form(k,by(k,stEl.dataset.st));
+        }
+      }
+    });
+
+    const csvBtn = $('#btn-csv');
+    if(csvBtn) {
+      csvBtn.onclick = (ev) => {
+        ev.preventDefault();
+        const headers = ["معرف الطلب", "الاسم", "رقم الهاتف", "الدورة", "المجموعة", "الباقة", "الحالة", "تاريخ التسجيل", "ملاحظات"];
+        const rows = live('enrollments').map(en => [
+          en.id, en.name, en.phone, cT(en.course), en.group||'', en.pkg||'فردي', ES[en.status]||en.status, fd(en.at), en.note||''
+        ]);
+        let csvContent = "\ufeff" + headers.join(",") + "\n" + rows.map(r => r.map(f => `"${String(f).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "FZA_Enrollments.csv";
+        a.click();
+      };
+    }
+  }
+}
+
+function notifs(){
+  const W=ROLE=='owner';
+  return head('مركز الإشعارات')+`<div class="g2">
+    <form class="c" id="nf" novalidate style="display:grid;gap:12px">
+      <h2>إرسال إشعار جديد للطلاب</h2>
+      <label>عنوان الإشعار *<input id="nt"><em class="er" id="e_nt"></em></label>
+      <label>نص الرسالة *<textarea id="nb" rows="3"></textarea><em class="er" id="e_nb"></em></label>
+      <label>الشريحة المستهدفة<select id="ns"><option>كل المشتركين في الأكاديمية</option>${live('courses').map(c=>`<option>طلاب دورة: ${esc(c.title)}</option>`).join('')}</select></label>
+      <label>القناة<select id="nc"><option>رسائل واتساب المباشرة</option><option>Web Push</option><option>بريد إلكتروني</option></select></label>
+      <label>موعد الإرسال (اختياري)<input type="datetime-local" id="nd"></label>
+      <small style="color:var(--mut)">يُرسل التنبيه للطلاب المسجلين مع رابط مباشر للتفاصيل.</small>
+      <button class="btn" ${W?'':'disabled title="للمالك فقط"'}>إرسال / جدولة الإشعار</button>
+    </form>
+    <div class="c">
+      <h2>سجل الإشعارات المرسلة</h2>
+      ${DB.notes.length?DB.notes.map(n=>`<div style="padding:10px 0;border-bottom:1px solid var(--bd)"><b>${esc(n.t)}</b> <span class="bg ${n.s=='مجدول'?'or':'ok'}">${n.s}</span><br><small>${esc(n.seg)} · ${esc(n.ch)} · ${fd(n.at)}</small></div>`).join(''):'<div class="emp">لا توجد إشعارات سابقة مسجلة.</div>'}
+    </div>
+  </div>`;
+}
+
+function cfg(){
+  const s=DB.settings,W=ROLE=='owner';
+  const F=[
+    ['phone','الهاتف الرئيسي (اتصال وواتساب)','tel'],
+    ['phone2','الهاتف الثانوي (احتياطي)','tel'],
+    ['wa','رقم واتساب المحول للروابط','tel'],
+    ['fb','رابط صفحة فيسبوك الرسمية','text'],
+    ['email','البريد الإلكتروني الرسمي','text'],
+    ['addr','عنوان المقر الرئيسي','text'],
+    ['hours','مواعيد العمل والاستقبال','text']
+  ];
+  return head('إعدادات الموقع العام')+`<form class="c" id="sf" novalidate style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <h2 style="grid-column:1/-1">بيانات التواصل الرسمية</h2>
+    ${F.map(([k,l,t])=>`<label>${l}<input id="s_${k}" value="${esc(s[k])}" ${t=='tel'?'dir="ltr"':''}><em class="er" id="e_${k}"></em></label>`).join('')}
+    <h2 style="grid-column:1/-1;margin-top:10px">شريط الإعلان أعلى الموقع (Announcement Banner)</h2>
+    <label class="bl" style="grid-column:1/-1"><input type="checkbox" id="s_annOn" ${s.annOn?'checked':''}> تفعيل شريط الإعلان في الموقع العام</label>
+    <label style="grid-column:1/-1">نص الإعلان<input id="s_annText" value="${esc(s.annText)}"></label>
+    <label>تاريخ البدء<input type="date" id="s_annStart" value="${esc(s.annStart)}"></label>
+    <label>تاريخ الانتهاء<input type="date" id="s_annEnd" value="${esc(s.annEnd)}"></label>
+    <h2 style="grid-column:1/-1;margin-top:10px">بيانات دخول لوحة الإدارة</h2>
+    <label>البريد الإلكتروني / اسم المستخدم للدخول<input id="s_adminEmail" dir="ltr" value="${esc(s.adminEmail||'www.fza123.com')}"><em class="er" id="e_adminEmail"></em></label>
+    <label>كلمة المرور للدخول<input id="s_adminPass" dir="ltr" value="${esc(s.adminPass||'Admin_123')}"><em class="er" id="e_adminPass"></em></label>
+    <div style="grid-column:1/-1;margin-top:12px"><button class="btn" ${W?'':'disabled title="للمالك فقط"'}>حفظ الإعدادات</button></div>
+  </form>`;
+}
+
+function audit(){
+  return head('سجل التدقيق والعمليات')+`<div class="tw"><table><thead><tr><th>الوقت</th><th>المستخدم / الدور</th><th>الإجراء</th><th>العنصر والتفاصيل</th></tr></thead><tbody>
+  ${DB.audit.map(a=>`<tr><td>${new Date(a.at).toLocaleString('ar-EG-u-nu-latn')}</td><td><b>${a.who}</b></td><td>${esc(a.a)}</td><td>${esc((E[a.k]?.t||a.k)+' · '+a.r)}</td></tr>`).join('')||'<tr><td colspan="4"><div class="emp">لا توجد عمليات مسجّلة بعد.</div></td></tr>'}
+  </tbody></table></div>`;
+}
+
+document.addEventListener('submit',ev=>{
+  const f=ev.target;
+  if(f.id=='nf'){
+    ev.preventDefault();if(ROLE!='owner')return;
+    const t=$('#nt').value.trim(),b=$('#nb').value.trim();
+    $('#e_nt').textContent=t?'':'العنوان مطلوب.';
+    $('#e_nb').textContent=b?'':'النص مطلوب.';
+    if(!t||!b)return;
+    const d=$('#nd').value;
+    DB.notes.unshift({t,b,seg:$('#ns').value,ch:$('#nc').value,s:d&&new Date(d)>new Date()?'مجدول':'تم الإرسال',at:d?+new Date(d):now()});
+    log('إشعار','notes',{title:t});save();toast('تم تجهيز الإشعار');route();
+  }
+  if(f.id=='sf'){
+    ev.preventDefault();if(ROLE!='owner')return;
+    let ok=1;
+    ['phone','phone2','wa'].forEach(k=>{
+      const v=$('#s_'+k).value.trim(),b=v&&!phOK(v);
+      $('#e_'+k).textContent=b?'رقم موبايل مصري غير صحيح.':'';
+      $('#s_'+k).setAttribute('aria-invalid',!!b);
+      if(b)ok=0;
+    });
+    const ae=$('#s_adminEmail').value.trim(), ap=$('#s_adminPass').value.trim();
+    $('#e_adminEmail').textContent=ae?'':'الإيميل مطلوب.';
+    $('#e_adminPass').textContent=ap.length>=4?'':'كلمة المرور 4 أحرف على الأقل.';
+    if(!ae||ap.length<4)ok=0;
+    if(!ok)return;
+    ['phone','phone2','wa','fb','email','addr','hours','annText','annStart','annEnd','adminEmail','adminPass'].forEach(k=>DB.settings[k]=$('#s_'+k).value.trim());
+    DB.settings.annOn=$('#s_annOn').checked;
+    
+    // Save to Firestore / Backend immediately
+    API.mutate('settings', 'general', 'set', {
+      ...DB.settings,
+      admin_email: DB.settings.adminEmail,
+      admin_password: DB.settings.adminPass,
+      announcement_active: DB.settings.annOn ? '1' : '0',
+      announcement_text: DB.settings.annText,
+      announcement_start: DB.settings.annStart,
+      announcement_end: DB.settings.annEnd,
+      working_hours: DB.settings.hours,
+      address: DB.settings.addr
+    });
+
+    log('تعديل','settings',{title:'إعدادات الموقع'});
+    save();toast('تم حفظ إعدادات الموقع بنجاح');nav();
+  }
+});
+
+$('#role').onchange=e=>{ROLE=e.target.value;route()};
+$('#btn-logout').onclick=async ()=>{
+  clearListeners();
+  isAuthed = false;
+  if (fauth) { try { await fauth.signOut(); } catch(e){} }
+  location.href='index.html';
+};
+$('#rs').onclick=async ()=>{
+  if(confirm('سيتم إعادة ضبط البيانات إلى الحالة الأولية المعتمدة. متابعة؟')){
+    DB=seed();route();
+    toast('تمت إعادة ضبط البيانات بنجاح');
+  }
+};
+
+addEventListener('hashchange',()=>{Q='';TAB='all';route()});
+
+// Strict In-Memory Auth Gate (No localStorage/sessionStorage persistence; re-login required after refresh)
+function checkAuthGate() {
+  $('#auth-gate').style.display = isAuthed ? 'none' : 'grid';
+}
+
+$('#auth-form').onsubmit = async ev => {
+  ev.preventDefault();
+  const em = $('#gate_email').value.trim(), pw = $('#gate_pass').value.trim();
+  const err = $('#gate_err');
+  err.textContent = '';
+  if (!em || !pw) { err.textContent = 'أدخل البريد الإلكتروني وكلمة المرور.'; return; }
+
+  let ok = false;
+  if (SYNC_MODE === 'firestore' && fauth) {
+    try {
+      await fauth.signInWithEmailAndPassword(em, pw);
+      ok = true;
+    } catch (e) {
+      ok = false;
+    }
+  } else if (SYNC_MODE === 'server') {
+    try {
+      const r = await fetch('/api/admin/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ email: em, password: pw })
+      });
+      ok = r.ok;
+    } catch (e) {
+      ok = false;
+    }
+  } else {
+    ok = (em === (DB.settings.adminEmail || 'www.fza123.com') && pw === (DB.settings.adminPass || 'Admin_123'));
+  }
+
+  if (!ok) { err.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'; return; }
+  isAuthed = true;
+  $('#auth-gate').style.display = 'none';
+  if (SYNC_MODE === 'firestore' && fdb) {
+    API.setupFirestoreListeners();
+    fdb.collection('courses').limit(1).get().then(snap => {
+      if (snap.empty) API.seedToFirebase(true);
+    }).catch(()=>{});
+  } else if (SYNC_MODE === 'server') {
+    await API.loadFromServer();
+  }
+};
+
+// Initial startup
+checkAuthGate();
+route();
+API.init();
+</script>
+</body>
+</html>

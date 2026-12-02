@@ -1,0 +1,18 @@
+{
+  "name": "أكاديمية فيوتشر زون | Future Zone Academy",
+  "short_name": "FZA",
+  "description": "أكاديمية فيوتشر زون: البرمجة، الملاكمة، اللغة الإنجليزية، القرآن الكريم، وحضانة الأطفال.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#1B3A8A",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

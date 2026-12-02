@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    // Public read-only collections; admin-only writes
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /programs/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /courses/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /groups/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /offers/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /instructors/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Enrollments: public can create validated leads only; admin-only read/update/delete
+    match /enrollments/{enrollmentId} {
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() >= 3
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() >= 10;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Audit log: admin-only
+    match /audit_log/{logId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
